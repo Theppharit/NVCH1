@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CycleCash | แลกขยะเป็นแต้ม แลกแต้มเป็นของรางวัล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">CycleCash</a>
+  <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="#top">หน้าแรก</a><a href="#types">ขยะที่รับ</a><a href="#rewards">ของรางวัล</a><a href="#impact">ผลกระทบ</a>
+    <span id="authArea"></span>
+    <a class="btn" href="#pickup">นัดรับขยะ</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>ขยะที่บ้านคุณ<br>มีค่ากว่าที่คิด</h1>
+      <p>แยกขยะรีไซเคิล นัดให้เรามารับถึงบ้าน แล้วสะสมแต้มไปแลกของรางวัลหรือปลูกต้นไม้</p>
+      <a class="btn big" href="#pickup">นัดรับขยะเลย</a>
+    </div>
+    <div class="calc">
+      <h2>ลองคำนวณแต้มของคุณ</h2>
+      <label>ประเภทขยะ<select id="calcType"></select></label>
+      <label>น้ำหนัก (กิโลกรัม)<input id="calcKg" type="number" min="1" max="500" value="5" inputmode="decimal"></label>
+      <output aria-live="polite"><b id="calcPts">0</b> แต้ม<small id="calcCo2"></small></output>
+    </div>
+  </section>
+
+  <section id="types" class="wrap">
+    <h2>ขยะที่เรารับ</h2>
+    <div class="grid" id="typeGrid"><p>กำลังโหลด...</p></div>
+  </section>
+
+  <section id="rewards" class="wrap tint">
+    <div class="inner"><h2>แลกแต้มเป็นของรางวัล</h2>
+    <p class="msg ok" id="rewardMsg" role="status"></p>
+    <div class="grid" id="rewardGrid"></div></div>
+  </section>
+
+  <section id="impact" class="wrap">
+    <h2>ผลลัพธ์ที่เราทำร่วมกัน</h2>
+    <div class="stats">
+      <div><b id="sKg">0</b><span>กิโลกรัมขยะที่ได้รีไซเคิล</span></div>
+      <div><b id="sCo2">0</b><span>กิโลกรัม CO₂ ที่ลดได้</span></div>
+      <div><b id="sMembers">0</b><span>สมาชิก CycleCash</span></div>
+    </div>
+  </section>
+
+  <section id="account" class="wrap tint" hidden></section>
+
+  <section id="pickup" class="wrap">
+    <h2>นัดรับขยะถึงบ้าน</h2>
+    <form id="pickupForm" novalidate>
+      <label>ชื่อ-นามสกุล<input name="name" autocomplete="name" required></label>
+      <label>อีเมล<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+      <label>เบอร์โทร<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0812345678" required></label>
+      <label>ประเภทขยะ<select name="type_id" required></select></label>
+      <label>น้ำหนักโดยประมาณ (กก.)<input name="kg" type="number" inputmode="decimal" min="1" max="500" value="5" required></label>
+      <label class="full">ที่อยู่สำหรับรับขยะ<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label>
+      <p class="msg full" id="pickupMsg" role="status"></p>
+      <button class="btn big full" type="submit">ยืนยันการนัดรับ</button>
+    </form>
+    <p class="hint">ล็อกอินก่อนนัดรับ เพื่อให้แต้มเข้าบัญชีของคุณ เมื่อเจ้าหน้าที่ชั่งน้ำหนักจริงแล้ว</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b class="brand">CycleCash</b><p>ทุกกิโลกรัมที่แยกขยะ คือหนึ่งก้าวของชุมชนที่สะอาดขึ้น</p></div>
+    <div><b>ติดต่อเรา</b><p>hello@cyclecash.example<br>089-876-5432<br>จ.ศรีสะเกษ ประเทศไทย</p></div>
+    <div><b>เมนู</b><p><a href="#types">ขยะที่รับ</a> · <a href="#rewards">ของรางวัล</a> · <a href="#pickup">นัดรับขยะ</a></p>
+      <p class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="LINE">L</a></p></div>
+  </div>
+  <p class="copy">© 2026 CycleCash · พันธกิจ: เปลี่ยนขยะครัวเรือนให้เป็นรายได้ และลดขยะฝังกลบในชุมชนให้ได้ 100,000 กิโลกรัมต่อปี</p>
+</footer>
+
+<dialog id="authDlg">
+  <form id="authForm" novalidate>
+    <h3 id="authTitle">เข้าสู่ระบบ</h3>
+    <label id="nameRow" hidden>ชื่อ<input name="name" autocomplete="name"></label>
+    <label>อีเมล<input name="email" type="email" autocomplete="email"></label>
+    <label>รหัสผ่าน<input name="password" type="password" autocomplete="current-password"></label>
+    <p class="msg" id="authMsg" role="alert"></p>
+    <button class="btn" type="submit" id="authBtn">เข้าสู่ระบบ</button>
+    <button type="button" class="link" id="authSwitch">ยังไม่มีบัญชี? สมัครสมาชิก</button>
+    <button type="button" class="link" id="authClose">ปิด</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
