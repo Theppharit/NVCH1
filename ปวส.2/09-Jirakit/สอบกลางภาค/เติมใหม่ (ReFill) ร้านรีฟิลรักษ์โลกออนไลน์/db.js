@@ -1,11 +1,21 @@
 // ฐานข้อมูล SQLite: สร้างตารางและข้อมูลตั้งต้นอัตโนมัติเมื่อรันครั้งแรก
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite'); // SQLite ที่มากับ Node.js ไม่ต้องติดตั้งเพิ่ม
 const bcrypt = require('bcryptjs');
 const path = require('path');
 
-const db = new Database(path.join(__dirname, 'refill.db'));
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+const raw = new DatabaseSync(path.join(__dirname, 'refill.db'));
+raw.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+
+// ตัวห่อให้ใช้งานแบบเดียวกับ better-sqlite3 (prepare / exec / transaction)
+const db = {
+  prepare: sql => raw.prepare(sql),
+  exec: sql => raw.exec(sql),
+  transaction: fn => (...args) => {
+    raw.exec('BEGIN');
+    try { const r = fn(...args); raw.exec('COMMIT'); return r; }
+    catch (e) { raw.exec('ROLLBACK'); throw e; }
+  }
+};
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
