@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เติมใหม่ Refill Station | ร้านเติมสินค้าไร้ขยะ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#17382b;--leaf:#2f6b4f;--lime:#c4e65a;--mist:#eef3ee;--ink:#14201a;--line:#cfdcd2;--white:#fff;--err:#b3261e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'IBM Plex Sans Thai',sans-serif;color:var(--ink);background:var(--mist);line-height:1.7}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.btn{display:inline-block;background:var(--lime);color:var(--pine);font:700 1rem inherit;font-family:inherit;padding:12px 24px;border:0;border-radius:999px;cursor:pointer}
+.btn:hover{background:#d6f07a}
+
+/* 1 Navbar */
+header{position:sticky;top:0;z-index:10;background:var(--pine);color:var(--white)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;font-size:1.25rem}
+.brand span{color:var(--lime)}
+.menu{display:flex;gap:24px;align-items:center;list-style:none;padding:0}
+.menu a:hover{color:var(--lime)}
+.burger{display:none;background:none;border:0;color:var(--white);font-size:1.7rem;cursor:pointer}
+@media(max-width:760px){
+ .burger{display:block}
+ .menu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--pine);flex-direction:column;padding:16px 20px 24px;gap:14px}
+ .menu.open{display:flex}
+}
+
+/* 2 Hero */
+.hero{background:var(--pine);color:var(--white);padding:64px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;margin-bottom:16px}
+.hero p{color:#cfe3d6;max-width:46ch;margin-bottom:28px}
+.jar{width:100%;max-width:320px;justify-self:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.jar{max-width:220px}}
+
+/* 3 Products + impact */
+section{padding:64px 0}
+h2{font-size:1.8rem;margin-bottom:8px}
+.sub{color:#4a5d52;margin-bottom:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:150px;display:grid;place-items:center;font-size:4rem}
+.card:nth-child(1) .thumb{background:#dcebd0}
+.card:nth-child(2) .thumb{background:#f1e6c8}
+.card:nth-child(3) .thumb{background:#cfe6e3}
+.card div.body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.1rem}
+.card p{font-size:.95rem;color:#4a5d52;flex:1}
+.price{font-weight:700;color:var(--leaf)}
+.impact{margin-top:36px;background:var(--leaf);color:var(--white);border-radius:14px;padding:28px;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-around;text-align:center}
+.impact b{display:block;font-size:2.2rem;color:var(--lime)}
+
+/* 4 Form */
+.formbox{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px;max-width:560px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:500;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1px solid #9fb3a5;border-radius:8px;background:var(--white)}
+.field.bad input,.field.bad select{border-color:var(--err)}
+.msg{color:var(--err);font-size:.88rem;min-height:1.2em}
+.ok{display:none;background:#dcebd0;border-radius:10px;padding:18px;margin-top:16px}
+.ok.show{display:block}
+
+/* 5 Footer */
+footer{background:var(--pine);color:#cfe3d6;padding:40px 0 24px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+footer h4{color:var(--white);margin-bottom:8px}
+footer ul{list-style:none;padding:0}
+footer small{display:block;margin-top:28px;border-top:1px solid #2f5242;padding-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- คอมโพเนนต์ 1: Navbar -->
+<header>
+ <div class="wrap">
+  <nav aria-label="เมนูหลัก">
+   <a href="#home" class="brand">เติมใหม่<span>.</span></a>
+   <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+   <ul class="menu" id="menu">
+    <li><a href="#home">หน้าแรก</a></li>
+    <li><a href="#products">สินค้า</a></li>
+    <li><a href="#impact">ผลกระทบ</a></li>
+    <li><a href="#order">จองเติม</a></li>
+    <li><a href="account.html" id="acc">เข้าสู่ระบบ</a></li>
+    <li><a href="#order" class="btn">จองเลย</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- คอมโพเนนต์ 2: Hero -->
+<div class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <h1>เอาขวดมาเอง<br>เติมน้ำยาในราคาถูกกว่า</h1>
+   <p>ร้านเติมน้ำยาซักผ้า น้ำยาล้างจาน และแชมพู ไม่ต้องซื้อขวดพลาสติกใหม่ทุกครั้ง ประหยัดเงิน ลดขยะ</p>
+   <a href="#order" class="btn">จองคิวเติมวันนี้</a>
+  </div>
+  <svg class="jar" viewBox="0 0 200 240" role="img" aria-label="ขวดแก้วเติมน้ำยา">
+   <rect x="70" y="10" width="60" height="26" rx="6" fill="#c4e65a"/>
+   <rect x="55" y="36" width="90" height="190" rx="22" fill="#e9f3ec" opacity=".95"/>
+   <rect x="55" y="110" width="90" height="116" rx="22" fill="#2f6b4f"/>
+   <path d="M100 135c-14 18-14 34 0 40 14-6 14-22 0-40z" fill="#c4e65a"/>
+  </svg>
+ </div>
+</div>
+
+<!-- คอมโพเนนต์ 3: สินค้า + ผลกระทบ -->
+<section id="products">
+ <div class="wrap">
+  <h2>สินค้าเติมได้ที่ร้าน</h2>
+  <p class="sub">ราคาต่อ 100 มล. เติมกี่มล.ก็ได้</p>
+  <div class="cards" id="cards"><p>กำลังโหลดสินค้า...</p></div>
+  <div class="impact" id="impact">
+   <div><b>1,250</b>ขวดพลาสติกที่ไม่ถูกใช้</div>
+   <div><b>85 กก.</b>ขยะพลาสติกที่ลดได้</div>
+   <div><b>320</b>ลูกค้าที่เติมประจำ</div>
+  </div>
+ </div>
+</section>
+
+<!-- คอมโพเนนต์ 4: ฟอร์ม -->
+<section id="order">
+ <div class="wrap">
+  <h2>จองคิวเติมสินค้า</h2>
+  <p class="sub">กรอกข้อมูล เราจะติดต่อกลับภายใน 1 วัน</p>
+  <form class="formbox" id="form" novalidate>
+   <div class="field"><label for="name">ชื่อ-นามสกุล</label><input id="name" autocomplete="name"><div class="msg"></div></div>
+   <div class="field"><label for="email">อีเมล</label><input id="email" type="email" autocomplete="email"><div class="msg"></div></div>
+   <div class="field"><label for="phone">เบอร์โทร (10 หลัก)</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel"><div class="msg"></div></div>
+   <div class="field"><label for="item">สินค้าที่ต้องการเติม</label>
+    <select id="item"><option value="">เลือกสินค้า</option><option>น้ำยาซักผ้า</option><option>น้ำยาล้างจาน</option><option>แชมพูสมุนไพร</option></select><div class="msg"></div></div>
+   <button class="btn" type="submit">ส่งการจอง</button>
+   <div class="ok" id="ok" role="status"></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<!-- คอมโพเนนต์ 5: Footer -->
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><h4>เติมใหม่ Refill Station</h4><p>ทุกการเติม คือขวดพลาสติกที่ไม่ต้องเกิดขึ้น</p></div>
+   <div><h4>เมนู</h4><ul><li><a href="#products">สินค้า</a></li><li><a href="#impact">ผลกระทบ</a></li><li><a href="#order">จองเติม</a></li></ul></div>
+   <div><h4>ติดต่อ</h4><ul><li>โทร 080-000-0000</li><li>hello@refill.example</li><li>นครราชสีมา</li></ul></div>
+   <div><h4>ติดตามเรา</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">LINE</a></li></ul></div>
+  </div>
+  <small>© 2026 เติมใหม่ Refill Station สงวนลิขสิทธิ์ | พันธกิจ: ลดขยะพลาสติกใช้ครั้งเดียวในชุมชน</small>
+ </div>
+</footer>
+
+<script>
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+
+const rules={
+ name:v=>v.trim().length<2?'กรุณากรอกชื่อ-นามสกุล':'',
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'กรุณากรอกอีเมลให้ถูกต้อง เช่น name@mail.com',
+ phone:v=>/^0\d{9}$/.test(v)?'':'กรุณากรอกเบอร์โทร 10 หลัก ขึ้นต้นด้วย 0',
+ item:v=>v?'':'กรุณาเลือกสินค้า'
+};
+const form=document.getElementById('form');
+function check(id){
+ const el=document.getElementById(id),msg=rules[id](el.value),f=el.closest('.field');
+ f.classList.toggle('bad',!!msg);f.querySelector('.msg').textContent=msg;return !msg;
+}
+Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const valid=Object.keys(rules).map(check).every(Boolean);
+ const ok=document.getElementById('ok');
+ if(!valid){ok.classList.remove('show');return}
+ const body={name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),item:$('item').value};
+ const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok){ok.textContent='ส่งไม่สำเร็จ กรุณาลองใหม่';ok.classList.add('show');return}
+ ok.textContent='รับการจองแล้ว ขอบคุณคุณ '+body.name+' เราจะติดต่อกลับทางเบอร์ '+body.phone;
+ ok.classList.add('show');form.reset();
+});
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('/api/products').then(r=>r.json()).then(list=>{
+ $('cards').innerHTML=list.length?list.map(p=>`<article class="card"><div class="thumb" aria-hidden="true">${esc(p.emoji)}</div><div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><span class="price">฿${p.price} / 100 มล.</span><a class="btn" href="#order">จองเติม</a></div></article>`).join(''):'<p>ยังไม่มีสินค้า</p>';
+ $('item').innerHTML='<option value="">เลือกสินค้า</option>'+list.map(p=>`<option>${esc(p.name)}</option>`).join('');
+}).catch(()=>$('cards').innerHTML='<p>โหลดสินค้าไม่สำเร็จ กรุณาเปิดผ่านเซิร์ฟเวอร์ (npm start)</p>');
+fetch('/api/me').then(r=>r.json()).then(u=>{if(u){$('acc').textContent='บัญชีของ '+u.name;$('name').value=u.name;$('email').value=u.email;$('phone').value=u.phone}});
+</script>
+</body>
+</html>

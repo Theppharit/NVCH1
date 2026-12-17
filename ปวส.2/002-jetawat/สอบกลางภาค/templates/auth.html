@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<section><form method="post" class="form"><h2>{{ 'สมัครสมาชิก' if mode=='register' else 'เข้าสู่ระบบ' }}</h2>
+<label>ชื่อผู้ใช้<input name="username" required minlength="3"></label>
+{% if mode=='register' %}<label>อีเมล<input type="email" name="email" required></label>{% endif %}
+<label>รหัสผ่าน<input type="password" name="password" required minlength="6"></label>
+<button class="btn big">ตกลง</button>{% if mode=='login' %}<p>ยังไม่มีบัญชี? <a href="{{ url_for('register') }}">สมัครสมาชิก</a></p>{% endif %}</form></section>{% endblock %}

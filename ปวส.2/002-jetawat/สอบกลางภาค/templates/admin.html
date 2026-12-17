@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}<section><h2>จัดการสินค้า (Admin)</h2>
+<form method="post" action="{{ url_for('product_save') }}" class="form">
+<input type="hidden" name="id" value="{{ edit.id if edit }}">
+<label>ชื่อสินค้า<input name="name" required value="{{ edit.name if edit }}"></label>
+<label>คำอธิบาย<input name="description" required value="{{ edit.description if edit }}"></label>
+<label>ราคา (฿)<input type="number" step="0.01" min="0" name="price" required value="{{ edit.price if edit }}"></label>
+<label>อีโมจิแทนรูป<input name="emoji" value="{{ edit.emoji if edit }}"></label>
+<label>ลดขยะได้ (กก./ชิ้น)<input type="number" step="0.1" min="0" name="waste_kg" required value="{{ edit.waste_kg if edit }}"></label>
+<button class="btn">{{ 'บันทึกการแก้ไข' if edit else 'เพิ่มสินค้า' }}</button></form>
+<div class="scroll"><table><tr><th>#</th><th>สินค้า</th><th>ราคา</th><th>จัดการ</th></tr>
+{% for p in products %}<tr><td>{{ p.id }}</td><td>{{ p.emoji }} {{ p.name }}</td><td>฿{{ '%.0f' % p.price }}</td><td>
+<a class="btn sm" href="?edit={{ p.id }}">แก้ไข</a>
+<form method="post" action="{{ url_for('product_delete', i=p.id) }}" class="inline" onsubmit="return confirm('ลบสินค้านี้?')"><button class="btn sm red">ลบ</button></form></td></tr>{% endfor %}</table></div></section>
+<section id="orders"><h2>คำสั่งซื้อ</h2><div class="scroll"><table><tr><th>#</th><th>ลูกค้า</th><th>สินค้า</th><th>จำนวน</th><th>โทร</th><th>สถานะ</th><th></th></tr>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.name }}</td><td>{{ o.pname }}</td><td>{{ o.qty }}</td><td>{{ o.phone }}</td>
+<td><form method="post" action="{{ url_for('order_update', i=o.id) }}" class="inline"><select name="status" onchange="this.form.submit()">
+{% for s in ['รอดำเนินการ','จัดส่งแล้ว','สำเร็จ'] %}<option {{ 'selected' if o.status==s }}>{{ s }}</option>{% endfor %}</select></form></td>
+<td><form method="post" action="{{ url_for('order_update', i=o.id) }}" class="inline"><input type="hidden" name="action" value="delete"><button class="btn sm red">ลบ</button></form></td></tr>{% endfor %}</table></div></section>
+<section id="users"><h2>สมาชิก</h2><div class="scroll"><table><tr><th>#</th><th>ผู้ใช้</th><th>อีเมล</th><th>สิทธิ์</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td>{% if u.id != session.uid %}
+<form method="post" action="{{ url_for('user_delete', i=u.id) }}" class="inline"><button class="btn sm red">ลบ</button></form>{% endif %}</td></tr>{% endfor %}</table></div></section>{% endblock %}

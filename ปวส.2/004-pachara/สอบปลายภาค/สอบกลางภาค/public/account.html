@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บัญชีผู้ใช้ | เติมใหม่</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#17382b;--leaf:#2f6b4f;--lime:#c4e65a;--mist:#eef3ee;--line:#cfdcd2;--err:#b3261e}
+*{box-sizing:border-box;margin:0}
+body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--mist);color:#14201a;line-height:1.6}
+header{background:var(--pine);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:var(--lime)}
+main{max-width:980px;margin:24px auto;padding:0 16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+h2{font-size:1.3rem;margin-bottom:12px}
+input,select{font:inherit;padding:10px;border:1px solid #9fb3a5;border-radius:8px;width:100%;margin-bottom:10px}
+.btn{background:var(--lime);color:var(--pine);border:0;border-radius:999px;padding:9px 20px;font:700 .95rem inherit;font-family:inherit;cursor:pointer}
+.btn.sm{padding:4px 12px;font-size:.85rem}.btn.del{background:#f6d6d3;color:var(--err)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs .btn{background:#e3ebe5}.tabs .on{background:var(--lime)}
+.err{color:var(--err);min-height:1.4em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:start}
+#app{display:none}
+</style></head><body>
+<header><b>เติมใหม่ | บัญชีผู้ใช้</b><span><a href="/">← กลับหน้าร้าน</a> <span id="who"></span> <button class="btn sm" id="out" hidden>ออกจากระบบ</button></span></header>
+<main>
+<div class="box" id="auth" style="max-width:420px;margin-inline:auto">
+ <div class="tabs"><button class="btn on" id="tl">เข้าสู่ระบบ</button><button class="btn" id="tr">สมัครสมาชิก</button></div>
+ <input id="rn" placeholder="ชื่อ-นามสกุล" hidden><input id="rp" placeholder="เบอร์โทร 10 หลัก" hidden>
+ <input id="em" type="email" placeholder="อีเมล"><input id="pw" type="password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)">
+ <div class="err" id="err" role="alert"></div><button class="btn" id="go">เข้าสู่ระบบ</button>
+ <p style="margin-top:10px;font-size:.85rem;color:#4a5d52">แอดมินทดสอบ: admin@refill.com / admin1234</p>
+</div>
+<div id="app">
+ <div class="box"><h2 id="ot">การจองของฉัน</h2><div class="scroll"><table><thead><tr><th>#</th><th>สินค้า</th><th>ผู้จอง</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="orders"></tbody></table></div></div>
+ <div id="adm" hidden>
+  <div class="box"><h2>จัดการสินค้า</h2>
+   <div class="row"><input id="pe" placeholder="อีโมจิ" maxlength="4"><input id="pn" placeholder="ชื่อสินค้า"><input id="pd" placeholder="คำอธิบาย"><input id="pp" type="number" min="0" placeholder="ราคา"><button class="btn" id="pa">เพิ่มสินค้า</button></div>
+   <div class="err" id="perr"></div>
+   <div class="scroll"><table><tbody id="prods"></tbody></table></div></div>
+  <div class="box"><h2>จัดการสมาชิก</h2><div class="scroll"><table><thead><tr><th>ชื่อ</th><th>อีเมล</th><th>เบอร์</th><th>สิทธิ์</th><th>จัดการ</th></tr></thead><tbody id="users"></tbody></table></div></div>
+ </div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=async(m,u,b)=>{const r=await fetch('/api/'+u,{method:m,headers:{'Content-Type':'application/json'},body:b&&JSON.stringify(b)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'เกิดข้อผิดพลาด');return d};
+let reg=false,me=null;
+const mode=r=>{reg=r;$('tl').classList.toggle('on',!r);$('tr').classList.toggle('on',r);$('rn').hidden=$('rp').hidden=!r;$('go').textContent=r?'สมัครสมาชิก':'เข้าสู่ระบบ';$('err').textContent=''};
+$('tl').onclick=()=>mode(false);$('tr').onclick=()=>mode(true);
+$('go').onclick=async()=>{try{
+ if(reg){await api('POST','register',{name:$('rn').value,phone:$('rp').value,email:$('em').value,password:$('pw').value});mode(false);$('err').textContent='สมัครสำเร็จ กรุณาเข้าสู่ระบบ'}
+ else{await api('POST','login',{email:$('em').value,password:$('pw').value});init()}
+}catch(e){$('err').textContent=e.message}};
+$('out').onclick=async()=>{await api('POST','logout');location.reload()};
+
+async function init(){
+ me=await api('GET','me');if(!me)return;
+ $('auth').hidden=true;$('app').style.display='block';$('out').hidden=false;
+ $('who').textContent=me.name+(me.role==='admin'?' (แอดมิน)':'');
+ $('ot').textContent=me.role==='admin'?'การจองทั้งหมด':'การจองของฉัน';
+ $('adm').hidden=me.role!=='admin';
+ loadOrders();if(me.role==='admin'){loadProds();loadUsers()}
+}
+async function loadOrders(){
+ const o=await api('GET','orders');
+ $('orders').innerHTML=o.length?o.map(x=>`<tr><td>${x.id}</td><td>${esc(x.item)}</td><td>${esc(x.name)}<br><small>${esc(x.phone)}</small></td><td>${me.role==='admin'?`<select data-s="${x.id}">${['รอดำเนินการ','กำลังเตรียม','เสร็จสิ้น','ยกเลิก'].map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select>`:esc(x.status)}</td><td><button class="btn sm" data-e="${x.id}" data-i="${esc(x.item)}" data-st="${esc(x.status)}">แก้ไขสินค้า</button> <button class="btn sm del" data-d="${x.id}">ลบ</button></td></tr>`).join(''):'<tr><td colspan="5">ยังไม่มีรายการ</td></tr>';
+}
+$('orders').onclick=async e=>{const t=e.target;try{
+ if(t.dataset.d&&confirm('ลบรายการนี้?')){await api('DELETE','orders/'+t.dataset.d);loadOrders()}
+ if(t.dataset.e){const n=prompt('แก้ไขชื่อสินค้าที่จอง',t.dataset.i);if(n){await api('PUT','orders/'+t.dataset.e,{item:n,status:t.dataset.st});loadOrders()}}
+}catch(x){alert(x.message)}};
+$('orders').onchange=async e=>{const id=e.target.dataset.s;if(!id)return;const row=e.target.closest('tr');
+ await api('PUT','orders/'+id,{item:row.children[1].textContent,status:e.target.value})};
+
+async function loadProds(){
+ const p=await api('GET','products');
+ $('prods').innerHTML=p.map(x=>`<tr><td>${esc(x.emoji)}</td><td>${esc(x.name)}</td><td>${esc(x.description)}</td><td>฿${x.price}</td><td><button class="btn sm" data-pe="${x.id}">แก้ไข</button> <button class="btn sm del" data-pd="${x.id}">ลบ</button></td></tr>`).join('');
+ window._p=p;
+}
+$('pa').onclick=async()=>{try{$('perr').textContent='';await api('POST','products',{emoji:$('pe').value,name:$('pn').value,description:$('pd').value,price:$('pp').value});['pe','pn','pd','pp'].forEach(i=>$(i).value='');loadProds()}catch(e){$('perr').textContent=e.message}};
+$('prods').onclick=async e=>{const t=e.target;try{
+ if(t.dataset.pd&&confirm('ลบสินค้านี้?')){await api('DELETE','products/'+t.dataset.pd);loadProds()}
+ if(t.dataset.pe){const p=_p.find(x=>x.id==t.dataset.pe);const n=prompt('ชื่อสินค้า',p.name);if(!n)return;const pr=prompt('ราคา',p.price);if(pr===null||pr==='')return;
+  await api('PUT','products/'+p.id,{...p,name:n,price:pr});loadProds()}
+}catch(x){alert(x.message)}};
+
+async function loadUsers(){
+ const u=await api('GET','users');
+ $('users').innerHTML=u.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone)}</td><td>${x.role}</td><td><button class="btn sm" data-ur="${x.id}" data-n="${esc(x.name)}" data-p="${esc(x.phone)}" data-r="${x.role}">สลับสิทธิ์</button> <button class="btn sm del" data-ud="${x.id}">ลบ</button></td></tr>`).join('');
+}
+$('users').onclick=async e=>{const t=e.target;try{
+ if(t.dataset.ud&&confirm('ลบสมาชิกนี้?')){await api('DELETE','users/'+t.dataset.ud);loadUsers()}
+ if(t.dataset.ur){await api('PUT','users/'+t.dataset.ur,{name:t.dataset.n,phone:t.dataset.p,role:t.dataset.r==='admin'?'user':'admin'});loadUsers()}
+}catch(x){alert(x.message)}};
+init();
+</script></body></html>

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<section><h2>ออเดอร์ของฉัน</h2><div class="scroll"><table>
+<tr><th>#</th><th>สินค้า</th><th>จำนวน</th><th>รวม</th><th>สถานะ</th><th>วันที่</th></tr>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.pname }}</td><td>{{ o.qty }}</td><td>฿{{ '%.0f' % o.total }}</td><td>{{ o.status }}</td><td>{{ o.created }}</td></tr>
+{% else %}<tr><td colspan="6">ยังไม่มีออเดอร์</td></tr>{% endfor %}</table></div></section>{% endblock %}

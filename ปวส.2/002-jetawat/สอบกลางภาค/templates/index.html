@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<section id="home" class="hero"><div><h1>เปลี่ยนของใช้ในบ้าน ให้ลดขยะพลาสติกได้จริง</h1>
+<p>สินค้ารักษ์โลกคุณภาพดี ราคาจับต้องได้ ส่งถึงบ้าน ทุกชิ้นช่วยลดขยะตั้งแต่ใช้ครั้งแรก</p>
+<a class="btn big" href="#products">เลือกซื้อสินค้า</a> <a class="btn ghost" href="#order">ติดต่อเรา</a></div>
+<svg viewBox="0 0 200 200" class="leaf" aria-label="ใบไม้และโลก"><circle cx="100" cy="100" r="90" fill="#d8f3dc"/><path d="M100 160C60 140 50 90 100 40c50 50 40 100 0 120z" fill="#40916c"/><path d="M100 150V70" stroke="#d8f3dc" stroke-width="4"/></svg></section>
+<section id="products"><h2>สินค้าของเรา</h2><div class="grid">
+{% for p in products %}<article class="card"><div class="img">{{ p.emoji }}</div><h3>{{ p.name }}</h3><p>{{ p.description }}</p>
+<p class="eco">♻️ ลดขยะได้ ~{{ p.waste_kg }} กก.</p><strong>฿{{ '%.0f' % p.price }}</strong>
+<a class="btn" href="#order" onclick="document.getElementById('pid').value={{ p.id }}">สั่งซื้อ</a></article>{% endfor %}</div></section>
+<section id="impact" class="impact"><h2>ผลกระทบที่เราสร้างร่วมกัน</h2><div class="grid stats">
+<div><b>{{ kg }} กก.</b>ขยะที่ลดได้จากออเดอร์ทั้งหมด</div><div><b>{{ n }}</b>คำสั่งซื้อทั้งหมด</div><div><b>100%</b>บรรจุภัณฑ์ย่อยสลายได้</div></div></section>
+<section id="order"><h2>สั่งซื้อ / ติดต่อเรา</h2>
+<form method="post" action="{{ url_for('order') }}" class="form">
+<label>ชื่อ-นามสกุล<input name="name" required></label>
+<label>อีเมล<input type="email" name="email" required></label>
+<label>เบอร์โทร<input name="phone" required pattern="0[0-9]{8,9}" inputmode="tel" placeholder="0812345678"></label>
+<label>สินค้า<select name="product_id" id="pid" required>{% for p in products %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+<label>จำนวน<input type="number" name="qty" min="1" max="99" value="1" required></label>
+<label>ที่อยู่จัดส่ง<textarea name="address" rows="3" required></textarea></label>
+<button class="btn big">ส่งคำสั่งซื้อ</button></form></section>{% endblock %}
