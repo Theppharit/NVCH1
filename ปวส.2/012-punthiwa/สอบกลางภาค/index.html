@@ -1,0 +1,61 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SaveBite Café</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Sarabun',Tahoma,sans-serif;background:#f6f8f1;color:#1f3325;line-height:1.6}
+nav{position:sticky;top:0;background:#1f5c3a;color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 5%;z-index:2}
+a{color:inherit;text-decoration:none}#links{display:flex;gap:18px;align-items:center}#burger{display:none}
+.btn,button{background:#f4a62a;color:#1f3325;border:0;border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer}
+section{padding:48px 5%;scroll-margin-top:56px}.hero{text-align:center;background:#dcedd0}.hero h1{font-size:clamp(28px,5vw,48px);margin:8px}
+.big{font-size:80px}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 3px 12px #0001}
+form{display:grid;gap:10px;max-width:440px;margin:0 auto 20px}input,select{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;font:inherit}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}td{padding:8px;border-bottom:1px solid #ddd}
+footer{background:#1f3325;color:#fff;text-align:center;padding:30px}[hidden]{display:none!important}
+@media(max-width:700px){#burger{display:block}#links{display:none;width:100%;flex-direction:column}#links.open{display:flex}}
+</style></head><body>
+<nav><b>🌱 SaveBite Café</b><button id="burger" onclick="links.classList.toggle('open')">☰</button>
+<div id="links" onclick="this.classList.remove('open')"><a href="#home">หน้าแรก</a><a href="#menu">เมนู</a><a href="#member">สมาชิก</a><a href="#contact">ติดต่อ</a><a class="btn" href="#order">สั่งจองเลย</a></div></nav>
+<section id="home" class="hero"><div class="big">🥗♻️</div><h1>อร่อย ราคาเบา ช่วยโลกลดขยะอาหาร</h1><p>จองอาหารคุณภาพดีที่ยังขายไม่หมด ก่อนที่จะกลายเป็นขยะ</p><a class="btn" href="#menu">ดูเมนูวันนี้</a><h3>ยอดจองช่วยลดขยะอาหารแล้วประมาณ <span id="saved">0</span> กก.</h3></section>
+<section id="menu"><h2>เมนูช่วยโลก</h2><div id="cards" class="grid"></div></section>
+<section id="order"><h2>สั่งจอง (รับที่ร้าน)</h2><form id="orderF">
+<input name="name" placeholder="ชื่อ-นามสกุล" required><input name="phone" placeholder="เบอร์โทร 10 หลัก" pattern="0[0-9]{9}" inputmode="numeric" required>
+<input name="email" type="email" placeholder="อีเมล" required><select name="menu_id" id="sel" required></select>
+<input name="qty" type="number" min="1" max="20" value="1" required><input name="pickup" type="date" required><button>ยืนยันการจอง</button></form></section>
+<section id="member"><h2>สมาชิก</h2>
+<form id="authF"><input name="name" placeholder="ชื่อ (เฉพาะสมัครใหม่)"><input name="email" type="email" placeholder="อีเมล" required><input name="password" type="password" placeholder="รหัสผ่าน" required><button value="login">เข้าสู่ระบบ</button><button value="register">สมัครสมาชิก</button></form>
+<div id="me" hidden><p><span id="hello"></span> <button onclick="api('logout')">ออกจากระบบ</button></p><h3>รายการจอง</h3><div class="scroll"><table id="orders"></table></div></div>
+<div id="admin" hidden><h3>จัดการเมนู</h3><form id="menuF"><input name="id" type="hidden"><input name="icon" placeholder="ไอคอน (อีโมจิ)"><input name="name" placeholder="ชื่อเมนู" required><input name="detail" placeholder="คำอธิบาย"><input name="price" type="number" min="1" placeholder="ราคา" required><input name="kg" type="number" step="0.01" min="0.01" placeholder="น้ำหนักอาหาร (กก.)" required><button>บันทึกเมนู</button><button type="reset" onclick="menuF.elements.id.value=''">ล้างฟอร์ม</button></form>
+<h3>สมาชิกทั้งหมด</h3><div class="scroll"><table id="users"></table></div></div></section>
+<footer id="contact"><b>🌱 SaveBite Café</b><p>พันธกิจ: ทุกจานมีค่า ไม่ปล่อยให้อาหารดีกลายเป็นขยะ</p><p>☎ 02-000-0000 · hello@savebite.example</p><p><a href="#home">หน้าแรก</a> · <a href="#menu">เมนู</a> · <a href="#order">สั่งจอง</a></p><p><a href="https://facebook.com" aria-label="Facebook">📘</a> <a href="https://instagram.com" aria-label="Instagram">📷</a> <a href="https://line.me" aria-label="LINE">💬</a></p><small>© 2026 SaveBite Café</small></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D;
+async function api(a,body={},msg){
+  try{
+    const r=await fetch('api.php?a='+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(j.error){alert(j.error);return false}
+    if(msg)alert(msg);
+    await load();return true;
+  }catch(e){alert('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้');return false}
+}
+async function load(){
+  D=await(await fetch('api.php?a=data')).json();
+  const u=D.user,ad=u&&u.role==='admin';
+  $('saved').textContent=(+D.saved).toFixed(1);
+  $('cards').innerHTML=D.menus.map(m=>`<div class="card"><div class="big">${esc(m.icon)}</div><h3>${esc(m.name)}</h3><p>${esc(m.detail)}</p><p><b>${m.price} บาท</b> · ลดขยะ ${m.kg} กก.</p><button onclick="pick(${m.id})">จอง</button>${ad?` <button onclick="edit(${m.id})">แก้ไข</button> <button onclick="del('menu_del',${m.id})">ลบ</button>`:''}</div>`).join('');
+  $('sel').innerHTML=D.menus.map(m=>`<option value="${m.id}">${esc(m.name)} - ${m.price} บาท</option>`).join('');
+  $('authF').hidden=!!u;$('me').hidden=!u;$('admin').hidden=!ad;
+  $('hello').textContent=u?`สวัสดี ${u.name} (${u.role})`:'';
+  $('orders').innerHTML=D.orders.map(o=>`<tr><td>#${o.id} ${esc(o.name)}<br>${esc(o.phone)}</td><td>${esc(o.menu)} x${o.qty}<br>${o.price*o.qty} บาท</td><td>${esc(o.pickup)}<br>${o.status}</td><td><button onclick="qtyEdit(${o.id})">แก้จำนวน</button> <button onclick="del('order_del',${o.id})">ลบ</button>${ad?` <button onclick="api('order_done',{id:${o.id}})">รับแล้ว</button>`:''}</td></tr>`).join('')||'<tr><td>ยังไม่มีรายการ</td></tr>';
+  $('users').innerHTML=D.users.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${x.role}</td><td>${x.role==='admin'?'':`<button onclick="del('user_del',${x.id})">ลบ</button>`}</td></tr>`).join('');
+}
+function pick(id){$('sel').value=id;location.hash='order'}
+function edit(id){const m=D.menus.find(x=>x.id==id);for(const k in m)$('menuF').elements[k].value=m[k];$('menuF').scrollIntoView()}
+function del(a,id){if(confirm('ยืนยันการลบ?'))api(a,{id})}
+function qtyEdit(id){const qty=prompt('จำนวนใหม่ (1-20)');if(qty)api('order_edit',{id,qty})}
+for(const [id,act] of [['orderF','order'],['authF',null],['menuF','menu_save']])
+  $(id).onsubmit=async e=>{e.preventDefault();const f=e.target;
+    if(await api(act||e.submitter.value,Object.fromEntries(new FormData(f)),act==='order'?'จองสำเร็จ! ขอบคุณที่ช่วยลดขยะอาหาร 🌱':'')){f.reset();if(f.elements.id&&act==='menu_save')f.elements.id.value=''}};
+load().catch(()=>alert('กรุณาเปิดผ่าน PHP server ไม่ใช่ดับเบิลคลิกไฟล์'));
+</script></body></html>
