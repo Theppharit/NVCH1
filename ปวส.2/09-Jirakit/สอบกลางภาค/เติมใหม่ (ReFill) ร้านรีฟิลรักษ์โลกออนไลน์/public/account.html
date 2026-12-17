@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บัญชีของฉัน | เติมใหม่</title>
+<meta name="description" content="เติมใหม่ (ReFill) ร้านรีฟิลของใช้ประจำวัน ลดพลาสติก สั่งออนไลน์ เติมใส่ขวดของคุณเอง">
+<link rel="icon" href="img/default.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="เติมใหม่ กลับหน้าแรก"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#2E7D55"/><path d="M11 19a5 5 0 0 0 5 5" stroke="#D6EE7B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>เติมใหม่</a>
+    <nav aria-label="เมนูหลัก">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home">หน้าแรก</a></li>
+        <li><a href="index.html#products">สินค้า</a></li>
+        <li><a href="index.html#impact">ผลกระทบของเรา</a></li>
+        <li><a href="index.html#order">ติดต่อ / สั่งซื้อ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <span id="authLinks"></span>
+      <a class="btn btn-lime btn-sm" href="index.html#order">สั่งซื้อ</a>
+      <button class="hamburger" id="hamburger" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="page"><div class="container">
+  <h2>บัญชีของฉัน</h2>
+  <div class="stat-row">
+    <div class="stat-box"><b id="pts">0</b>แต้มสะสม</div>
+    <div class="stat-box"><b id="ordCount">0</b>ออเดอร์ทั้งหมด</div>
+  </div>
+  <div class="panel" style="max-width:520px;margin-bottom:2rem">
+    <h3>ข้อมูลโปรไฟล์</h3>
+    <div id="profErr" class="alert" role="alert" hidden></div>
+    <form id="profForm" novalidate>
+      <div class="field"><label for="pname">ชื่อ</label><input id="pname" required></div>
+      <div class="field" style="margin-top:.8rem"><label for="pemail">อีเมล</label><input id="pemail" disabled></div>
+      <div style="display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap"><button class="btn btn-sm" type="submit">บันทึกชื่อ</button><button class="btn btn-ghost btn-sm" type="button" onclick="logout()">ออกจากระบบ</button></div>
+    </form>
+  </div>
+  <h3>ประวัติการสั่งซื้อ</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>วันที่</th><th>สินค้า</th><th>จำนวน</th><th>ยอดรวม</th><th>สถานะ</th><th></th></tr></thead>
+    <tbody id="orderRows"></tbody>
+  </table></div>
+</div></main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="color:#fff"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z" fill="#2E7D55"/><path d="M11 19a5 5 0 0 0 5 5" stroke="#D6EE7B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>เติมใหม่ (ReFill)</a>
+        <p style="margin-top:.8rem">พันธกิจของเรา: ทำให้ของใช้ประจำวันไม่ต้องมีขวดพลาสติกใบใหม่ เติมใหม่ได้ ใช้ซ้ำได้ ทุกวัน</p>
+        <div class="socials">
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.9S15.600 3.600 14.300 3.600c-2.700 0-4.400 1.600-4.400 4.500v2.400H7v3.300h2.900V22z"/></svg></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.500 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.200-3.200a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg></a>
+          <a href="https://line.me" target="_blank" rel="noopener" aria-label="LINE"><svg viewBox="0 0 24 24"><path d="M12 3C6.500 3 2 6.500 2 10.800c0 3.800 3.400 7 8 7.600.3.100.8.200.9.500.1.300.1.700 0 1l-.2.900c-.1.300-.2 1.100 1 .600s6.200-3.600 8.400-6.200C21.600 13.600 22 12.200 22 10.800 22 6.500 17.500 3 12 3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>เมนู</h3>
+        <ul>
+          <li><a href="index.html#home">หน้าแรก</a></li>
+          <li><a href="index.html#products">สินค้า</a></li>
+          <li><a href="index.html#impact">ผลกระทบของเรา</a></li>
+          <li><a href="index.html#order">ติดต่อ / สั่งซื้อ</a></li>
+          <li><a href="login.html">เข้าสู่ระบบ / สมัครสมาชิก</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>ติดต่อเรา</h3>
+        <ul>
+          <li><a href="tel:0812345678">โทร 081-234-5678</a></li>
+          <li><a href="mailto:hello@refill.test">hello@refill.test</a></li>
+          <li>LINE: @refill.th</li>
+          <li>เปิดทุกวัน 09.00 – 18.00 น.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 เติมใหม่ (ReFill) สงวนลิขสิทธิ์ | โครงงานสอบกลางภาค วิชาการพัฒนาไฮบริดแอปพลิเคชัน</p>
+  </div>
+</footer>
+<script src="js/app.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReLoop Zero Waste Shop | สินค้ารักษ์โลก ใช้ซ้ำ ไม่สร้างขยะ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">ReLoop</a>
+  <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+  <nav id="menu">
+    <a href="#top">หน้าแรก</a><a href="#shop">สินค้า</a><a href="#impact">ผลกระทบ</a><a href="#order">สั่งซื้อ</a>
+    <span id="authArea"></span>
+    <a class="btn" href="#order">สั่งซื้อเลย</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>เปลี่ยนของใช้ประจำวัน<br>ให้ไม่เหลือขยะพลาสติก</h1>
+      <p>ReLoop คัดสินค้าใช้ซ้ำและย่อยสลายได้ ราคาจับต้องได้ ส่งถึงบ้านทั่วไทย แค่เปลี่ยนของใช้ 1 ชิ้น ก็ลดขยะได้ทันที</p>
+      <a class="btn big" href="#shop">เลือกสินค้ารักษ์โลก</a>
+    </div>
+    <div class="counter" aria-live="polite">
+      <span class="emoji">♻️</span>
+      <b id="kg">0</b>
+      <small>กิโลกรัมพลาสติกที่ลูกค้า ReLoop ช่วยกันลดแล้ว</small>
+    </div>
+  </section>
+
+  <section id="shop" class="wrap">
+    <h2>สินค้าของเรา</h2>
+    <div class="grid" id="products"><p>กำลังโหลดสินค้า...</p></div>
+  </section>
+
+  <section id="impact" class="wrap band">
+    <h2>ทุกออเดอร์ช่วยลดขยะจริง</h2>
+    <div class="stats">
+      <div><b id="sOrders">0</b><span>ออเดอร์ที่ส่งแล้ว</span></div>
+      <div><b id="sMembers">0</b><span>สมาชิกชาว ReLoop</span></div>
+      <div><b id="sBottles">0</b><span>ขวดพลาสติกที่เทียบเท่า (ขวดละ 20 กรัม)</span></div>
+    </div>
+  </section>
+
+  <section id="account" class="wrap" hidden></section>
+
+  <section id="order" class="wrap">
+    <h2>สั่งซื้อสินค้า</h2>
+    <form id="orderForm" novalidate>
+      <label>ชื่อ-นามสกุล<input name="name" autocomplete="name" required></label>
+      <label>อีเมล<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
+      <label>เบอร์โทร<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0812345678" required></label>
+      <label>สินค้า<select name="product_id" required></select></label>
+      <label>จำนวน<input name="qty" type="number" inputmode="numeric" min="1" max="99" value="1" required></label>
+      <label class="full">ที่อยู่จัดส่ง<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label>
+      <p class="msg full" id="orderMsg" role="status"></p>
+      <button class="btn big full" type="submit">ยืนยันการสั่งซื้อ</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b class="brand">ReLoop</b><p>เราเชื่อว่าการเปลี่ยนนิสัยเล็ก ๆ ทุกวัน คือวิธีลดขยะที่ยั่งยืนที่สุด</p></div>
+    <div><b>ติดต่อเรา</b><p>hello@reloop.example<br>081-234-5678<br>ศรีสะเกษ ประเทศไทย</p></div>
+    <div><b>เมนู</b><p><a href="#shop">สินค้า</a> · <a href="#impact">ผลกระทบ</a> · <a href="#order">สั่งซื้อ</a></p>
+      <p class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="LINE">L</a></p></div>
+  </div>
+  <p class="copy">© 2026 ReLoop Zero Waste Shop · พันธกิจของเรา: ลดขยะพลาสติกจากครัวเรือนไทยให้ได้ 1 ล้านชิ้นภายใน 5 ปี</p>
+</footer>
+
+<dialog id="authDlg">
+  <form id="authForm" novalidate>
+    <h3 id="authTitle">เข้าสู่ระบบ</h3>
+    <label id="nameRow" hidden>ชื่อ<input name="name" autocomplete="name"></label>
+    <label>อีเมล<input name="email" type="email" autocomplete="email"></label>
+    <label>รหัสผ่าน<input name="password" type="password" autocomplete="current-password"></label>
+    <p class="msg" id="authMsg" role="alert"></p>
+    <button class="btn" type="submit" id="authBtn">เข้าสู่ระบบ</button>
+    <button type="button" class="link" id="authSwitch">ยังไม่มีบัญชี? สมัครสมาชิก</button>
+    <button type="button" class="link" id="authClose">ปิด</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

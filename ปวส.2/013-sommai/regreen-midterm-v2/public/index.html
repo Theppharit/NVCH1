@@ -1,0 +1,41 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReGreen Zero Waste Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Mitr:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#153d2b;--lime:#c9e86b;--paper:#fbfcf7;--mint:#e7f1e4;--kraft:#8a6a45}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:Anuphan,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:Mitr,system-ui,sans-serif;font-weight:500;line-height:1.3;margin:0 0 12px}h2{font-size:2.2rem;margin-bottom:28px}
+nav{position:sticky;top:0;z-index:5;background:#fbfcf7ee;backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px max(5%,calc(50% - 560px));border-bottom:1px solid var(--mint)}
+nav b{margin-right:auto;font:500 1.5rem Mitr,sans-serif}nav a{color:var(--ink);text-decoration:none}#menu{display:flex;gap:28px;align-items:center}
+button,.btn,nav a.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:11px 24px;font:600 1rem Anuphan,sans-serif;text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{filter:brightness(1.35)}:focus-visible{outline:3px solid #e58b2a;outline-offset:2px}#burger{display:none}
+section{max-width:1120px;margin:auto;padding:72px 24px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - 80px);padding-block:40px}
+.hero h1{font-size:clamp(2.4rem,4.8vw,4rem)}.hero p{font-size:1.2rem;max-width:34em;margin:0 0 28px}.hero img{width:100%}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:40px;border-top:1px solid #cfdccb;padding-top:20px}.stats b{display:block;font:500 1.6rem Mitr,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--mint);border-radius:24px;padding:20px}
+.art{display:grid;place-items:center;height:200px;background:var(--mint);border-radius:16px;font-size:5rem;margin-bottom:16px}.art img{max-width:100%;height:180px}
+.eco{color:#2f6b45;background:var(--mint);border-radius:10px;padding:6px 12px}
+#order,#account{display:grid;grid-template-columns:1fr 1.3fr;gap:0 48px;align-items:start}
+#member,#admin{grid-column:1/-1}
+form{display:grid;gap:12px;background:#fff;padding:28px;border-radius:24px;border:1px solid var(--mint);margin-bottom:24px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #b9cab5;border-radius:12px;font:inherit;background:var(--paper);color:var(--ink)}
+.warn{background:#ffe3b3;padding:14px 5%;text-align:center}
+#msg{position:fixed;z-index:9;bottom:20px;left:50%;translate:-50%;width:min(90%,480px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:16px;text-align:center}[hidden]{display:none!important}
+footer{background:var(--ink);color:#fff;text-align:center;padding:56px 24px}footer a{color:var(--lime);margin:0 10px}
+@media(max-width:760px){#burger{display:block}#menu{display:none;width:100%;flex-direction:column;gap:14px}#menu.open{display:flex}.hero,#order,#account{grid-template-columns:1fr}.hero{min-height:0}}
+</style></head><body>
+<div class="warn" id="fileWarn" hidden>สินค้าและระบบสมาชิกต้องเปิดผ่านเซิร์ฟเวอร์: พิมพ์ <b>npm start</b> แล้วเข้า <b>http://localhost:3000</b></div>
+<nav><b>♻️ ReGreen</b><button id="burger" aria-label="เมนู">☰</button><div id="menu"><a href="#home">หน้าแรก</a><a href="#shop">สินค้า</a><a href="#order">สั่งซื้อ</a><a href="#account">สมาชิก</a><a href="#contact">ติดต่อ</a><a class="btn" href="#order">สั่งซื้อเลย</a></div></nav>
+<section class="hero" id="home"><div><h1>ของใช้ซ้ำ<br>ที่ทำให้ลดขยะ<br>เป็นเรื่องง่าย</h1><p>สินค้าทดแทนพลาสติกใช้ครั้งเดียว ราคาเริ่มต้น 59 บาท สำหรับนักศึกษาและคนรุ่นใหม่</p><a class="btn" href="#shop">เลือกดูสินค้า</a>
+<div class="stats"><div><b>300 หลอด</b>ที่อาจลดได้ต่อปี*</div><div><b>1–2 ขวด</b>ลดได้ต่อสบู่หนึ่งก้อน*</div></div><small>*ค่าประมาณ</small></div><img src="img/hero.svg" alt="ถุงผ้า หลอดใช้ซ้ำ และสบู่ก้อน"></section>
+<section id="shop"><h2>สินค้ารักษ์โลก</h2><div class="grid" id="products"></div></section>
+<section id="order"><div><h2>สั่งซื้อสินค้า</h2><p>เข้าสู่ระบบหรือ<a href="#account">สมัครสมาชิก</a>ก่อนสั่งซื้อ</p></div>
+<form id="orderForm" novalidate><input type="hidden" name="id"><select name="product_id"></select><input name="qty" type="number" min="1" value="1" placeholder="จำนวน"><input name="name" placeholder="ชื่อ-นามสกุล"><input name="email" type="email" placeholder="อีเมล"><input name="phone" inputmode="tel" placeholder="เบอร์โทร"><textarea name="address" placeholder="ที่อยู่จัดส่ง"></textarea><button>บันทึกคำสั่งซื้อ</button></form></section>
+<section id="account"><div><h2>สมาชิก</h2><p>ดู แก้ไข และลบคำสั่งซื้อของคุณได้ที่นี่</p></div>
+<form id="authForm"><input name="name" placeholder="ชื่อ (เฉพาะสมัครใหม่)"><input name="email" type="email" placeholder="อีเมล" required><input name="password" type="password" placeholder="รหัสผ่าน 8 ตัวขึ้นไป" required><button value="login">เข้าสู่ระบบ</button><button value="register">สมัครสมาชิก</button></form>
+<div id="member" hidden><p id="who"></p><button id="logout">ออกจากระบบ</button><h3>คำสั่งซื้อ</h3><div class="grid" id="orders"></div></div>
+<div id="admin" hidden><h3>แอดมิน: เพิ่ม/แก้ไขสินค้า</h3><form id="productForm"><input type="hidden" name="id"><input name="name" placeholder="ชื่อสินค้า" required><input name="description" placeholder="คำอธิบาย"><input name="price" type="number" placeholder="ราคา" required><input name="img" placeholder="อีโมจิ หรือลิงก์รูปภาพ"><input name="saved" placeholder="ผลต่อสิ่งแวดล้อม"><button>บันทึกสินค้า</button></form></div></section>
+<footer id="contact"><h3>♻️ ReGreen</h3><p>พันธกิจ: ทำให้การลดขยะเป็นเรื่องง่ายสำหรับทุกคน</p><p>โทร 000-000-0000 · hello@regreen.test</p><p><a href="#home">หน้าแรก</a><a href="#shop">สินค้า</a><a href="#order">สั่งซื้อ</a></p><p><a href="https://facebook.com">📘 Facebook</a><a href="https://instagram.com">📷 Instagram</a></p><p>© 2026 ReGreen</p></footer>
+<div id="msg" hidden></div><script src="app.js"></script></body></html>
