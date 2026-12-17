@@ -1,15 +1,28 @@
 <?php
-// เชื่อมต่อฐานข้อมูล SQLite (สร้างไฟล์ greenloop.db ให้อัตโนมัติ ไม่ต้องตั้งค่าอะไร)
+// เชื่อมต่อฐานข้อมูล: MySQL ถ้าตั้งใน config.php ไม่งั้นใช้ SQLite (สร้างไฟล์ greenloop.db ให้เอง)
 session_start();
-$db = new PDO('sqlite:' . __DIR__ . '/greenloop.db');
+require __DIR__ . '/config.php';
+if ($cfg['mysql']) {
+  $m = $cfg['mysql'];
+  $db = new PDO("mysql:host={$m['host']};dbname={$m['name']};charset=utf8mb4", $m['user'], $m['pass']);
+  $pk = 'INT AUTO_INCREMENT PRIMARY KEY';
+} else {
+  $db = new PDO('sqlite:' . __DIR__ . '/greenloop.db');
+  $pk = 'INTEGER PRIMARY KEY';
+}
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-$db->exec("CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT, email TEXT UNIQUE, pass TEXT, role TEXT DEFAULT 'user');
-CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY, name TEXT, detail TEXT, price REAL, icon TEXT, waste_kg REAL);
-CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, name TEXT, email TEXT, phone TEXT, product_id INTEGER, note TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);");
+foreach ([
+  "CREATE TABLE IF NOT EXISTS users(id $pk, name VARCHAR(100), email VARCHAR(150) UNIQUE, pass VARCHAR(255), role VARCHAR(10) DEFAULT 'user', verified INT DEFAULT 1, token VARCHAR(64))",
+  "CREATE TABLE IF NOT EXISTS products(id $pk, name VARCHAR(150), detail VARCHAR(255), price DOUBLE, icon VARCHAR(20), waste_kg DOUBLE)",
+  "CREATE TABLE IF NOT EXISTS orders(id $pk, name VARCHAR(100), email VARCHAR(150), phone VARCHAR(20), product_id INT, note TEXT, created DATETIME DEFAULT CURRENT_TIMESTAMP)",
+  "CREATE TABLE IF NOT EXISTS mail_log(id $pk, to_email VARCHAR(150), subject VARCHAR(200), body TEXT, created DATETIME DEFAULT CURRENT_TIMESTAMP)",
+] as $sql) $db->exec($sql);
+// อัปเกรดฐานข้อมูลเดิมที่ยังไม่มีคอลัมน์ยืนยันอีเมล (ถ้ามีอยู่แล้วจะ error เงียบ ๆ)
+foreach (['ALTER TABLE users ADD COLUMN verified INT DEFAULT 1', 'ALTER TABLE users ADD COLUMN token VARCHAR(64)'] as $sql) { try { $db->exec($sql); } catch (PDOException $e) {} }
 if (!$db->query('SELECT COUNT(*) c FROM users')->fetch()['c']) {
   $db->prepare('INSERT INTO users(name,email,pass,role) VALUES(?,?,?,?)')
-     ->execute(['ผู้ดูแลระบบ', 'admin@greenloop.test', password_hash('admin1234', PASSWORD_DEFAULT), 'admin']);
+     ->execute(['ผู้ดูแลระบบ', 'admin@greenloop.test', password_hash($cfg['admin_pass'], PASSWORD_DEFAULT), 'admin']);
   $ins = $db->prepare('INSERT INTO products(name,detail,price,icon,waste_kg) VALUES(?,?,?,?,?)');
   $ins->execute(['แปรงสีฟันไม้ไผ่ (แพ็ก 4)', 'ด้ามไม้ไผ่ย่อยสลายได้ แทนแปรงพลาสติก', 129, '🪥', 0.08]);
   $ins->execute(['ถุงผ้ากรองน้ำหมัก/ถุงผักผลไม้', 'ใช้ซ้ำได้ ซักได้ แทนถุงพลาสติกใส่ผัก', 89, '🛍️', 1.5]);
